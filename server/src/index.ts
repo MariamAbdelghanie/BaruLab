@@ -33,7 +33,8 @@ app.use(
       directives: {
         'default-src': ["'self'"],
         'script-src': ["'self'"],
-        'style-src': ["'self'", "'unsafe-inline'"], // animation libraries set inline styles
+        // React and motion set styles through the DOM (CSSOM), which CSP allows, so no 'unsafe-inline' is needed
+        'style-src': ["'self'"],
         'img-src': ["'self'", 'data:', 'https://cdn.bartin.edu.tr', 'https://images.unsplash.com', 'https://images.pexels.com'],
         'media-src': ["'self'", 'https://videos.pexels.com'],
         'font-src': ["'self'"], // fonts are bundled: no visitor IP is sent to a font CDN (KVKK)
@@ -64,7 +65,9 @@ api.use(cookieParser())
 api.use(loadSession)
 api.use(csrfProtection)
 api.use((_req, res, next) => {
-  res.setHeader('Cache-Control', 'no-store')
+  // API answers contain personal data: never store them in browser or proxy caches
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private')
+  res.setHeader('Pragma', 'no-cache')
   next()
 })
 
@@ -98,7 +101,13 @@ app.get('/.well-known/security.txt', (_req, res) => {
 const dist = path.resolve('../dist')
 if (isProd && existsSync(dist)) {
   app.use(express.static(dist, { index: false, maxAge: '1h' }))
-  app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')))
+  // Only real app routes answer 200. Any other path (e.g. /.git, /.env, /admin.php) still gets the
+  // app's "page not found" screen but with HTTP 404, so scanners don't report files that don't exist.
+  const SPA_ROUTES = /^\/(?:|giris|kayit|kvkk|guvenlik|panel|talep|yonetim|dogrula|sifre-sifirla|sifremi-unuttum|laboratuvarlar(?:\/[a-z0-9-]+)?)\/?$/
+  app.get(/^\/(?!api\/).*/, (req, res) => {
+    if (!SPA_ROUTES.test(req.path)) res.status(404)
+    res.sendFile(path.join(dist, 'index.html'))
+  })
 }
 
 app.use(errorHandler)

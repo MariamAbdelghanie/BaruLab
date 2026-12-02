@@ -10,6 +10,11 @@ const https = existsSync(cert) && existsSync(key) ? { cert: readFileSync(cert), 
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    // Never inline files as data: URIs. The CSP allows fonts only from the site itself (font-src 'self'),
+    // so small inlined font files would be blocked; separate files are also easier to cache.
+    assetsInlineLimit: 0,
+  },
   server: {
     https,
     port: 5173,

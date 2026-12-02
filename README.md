@@ -18,6 +18,7 @@ ile Fen Fakültesi öğrenci laboratuvarlarının tanıtımı ve kullanım taleb
 - [Hesaplar nasıl açılır?](#hesaplar-nasıl-açılır)
 - [Güvenlik önlemleri](#güvenlik-önlemleri)
 - [Kurulum (Windows + VS Code)](#kurulum-windows--vs-code)
+- [Doğrulama sonuçları](#doğrulama-sonuçları)
 - [Canlı demo (Render)](#canlı-demo-render)
 - [Klasör yapısı](#klasör-yapısı)
 
@@ -114,7 +115,26 @@ proje kökünde `npm run media:download` çalıştırın; dosyalar `public/media
 Derste işlenen konularla eşleştirme (CIA, risk analizi, veri sınıflandırma, saldırı sınıfları): **`docs/GUVENLIK-ANALIZI.md`**  
 OWASP ZAP taraması adımları: **`docs/ZAP-TESTI.md`**
 
-Otomatik saldırı testleri (72 senaryo): `cd server && npm run test:security`
+## Doğrulama sonuçları
+
+**1) Otomatik güvenlik testleri:** `cd server && npm run test:security`. 12 bölümde 72 test, geliştirme ve üretim modunda **72/72 başarılı**.
+
+| Bölüm | Test | Bölüm | Test |
+|---|---|---|---|
+| Kimlik doğrulama | 12 | CSRF | 2 |
+| Personel 2FA | 6 | Denetim kaydı (inkâr edilemezlik) | 4 |
+| Zararlı dosya yükleme | 8 | Kaba kuvvet / hız sınırı | 3 |
+| IDOR (başkasının talebi) | 7 | Görevler ayrılığı (denetmen) | 9 |
+| Rol tabanlı erişim | 10 | Tespit ve tepki (uyarı, IP engeli) | 6 |
+| Hesap güvenliği (yeni cihaz, tüm oturumlar) | 4 | Kalıcılık (yeniden başlatma) | 1 |
+
+**2) OWASP ZAP 2.16.1 aktif taraması:** anonim ziyaretçi, oturum açmış öğrenci ve 2FA'lı yönetici olarak üç tarama yapıldı.
+İlk turda çıkan 3 bulgu (gizli dosya yanlış pozitifi, şifre çözme hatasında 500, CSP `unsafe-inline`) kodda düzeltildi.
+Son turda **Yüksek, Orta ve Düşük seviyede bulgu yok**; yalnızca bilgilendirme notları kaldı. Tarama sırasında sistem
+174 kritik yetkisiz erişim denemesini tespit edip uyarı üretti, denetim kaydı zinciri bozulmadı.
+Ayrıntılar ve raporlar: **[`docs/ZAP-SONUCLARI.md`](docs/ZAP-SONUCLARI.md)**
+
+> Bu sonuçlar, test edilen senaryolar ve ZAP kuralları için geçerlidir; hiçbir sistemin "%100 güvenli" olduğu kanıtlanamaz.
 
 ## Kurulum (Windows + VS Code)
 
@@ -223,12 +243,14 @@ server/
   src/lib/                 crypto, password (Argon2id), audit (hash zinciri), alerts (tespit + tepki),
                            backup (şifreli yedek), upload (PDF doğrulama), mail
   src/scripts/             migrate, seed, create-admin, bootstrap-admin, backup, restore,
-                           rotate-keys, verify-audit, security-test (72 senaryo)
+                           rotate-keys, verify-audit, security-test (72 test)
   drizzle/                 SQL migration dosyaları
   sql/                     veritabanı, rol kurulumu ve sıfırlama
 docs/
   GUVENLIK-ANALIZI.md      ders konularıyla eşleştirme (CIA, risk, veri sınıflandırma…)
-  ZAP-TESTI.md             OWASP ZAP taraması
+  ZAP-TESTI.md             OWASP ZAP taraması nasıl yapılır
+  ZAP-SONUCLARI.md         ZAP tarama sonuçları ve düzeltmeler
+  zap/                     ZAP raporları (HTML, JSON)
   CANLI-YAYIN.md           Render'da yayınlama
   screenshots/             README görselleri
 render.yaml                Render Blueprint tanımı

@@ -267,7 +267,7 @@ authRouter.post('/mfa/verify', async (req, res) => {
 /* ------------------------------ Session ------------------------------ */
 
 authRouter.get('/me', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private')
   if (!req.user || !req.session) {
     res.json({ user: null })
     return

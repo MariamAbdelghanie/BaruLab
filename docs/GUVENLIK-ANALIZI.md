@@ -2,7 +2,7 @@
 
 Bu belge, *Siber Güvenliğe Giriş* dersinde işlenen konuların BaruLab'da nasıl
 uygulandığını gösterir. Her satırda ilgili kod dosyası belirtilmiştir; iddiaların
-çoğu `server/src/scripts/security-test.ts` içindeki otomatik testlerle (72 senaryo)
+çoğu `server/src/scripts/security-test.ts` içindeki otomatik testlerle (12 bölümde 72 test)
 doğrulanır: `cd server && npm run test:security`.
 
 ---
@@ -89,7 +89,8 @@ konularını anlatır; giriş sayfasında oltalama uyarısı bulunur.
 
 ### Denetim
 - Hash zinciri herhangi bir anda doğrulanabilir (*Güvenlik kayıtları → Kayıt zincirini doğrula* veya `npm run audit:verify`).
-- 72 otomatik saldırı senaryosu (`npm run test:security`).
+- 12 bölümde 72 otomatik güvenlik testi (`npm run test:security`), tamamı başarılı.
+- OWASP ZAP 2.16.1 ile anonim, öğrenci ve yönetici olarak aktif tarama: Yüksek/Orta/Düşük bulgu yok (`docs/ZAP-SONUCLARI.md`).
 - Bağımsız tarama: OWASP ZAP (bkz. `ZAP-TESTI.md`).
 
 ---

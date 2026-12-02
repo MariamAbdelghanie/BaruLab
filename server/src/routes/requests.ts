@@ -207,7 +207,7 @@ requestsRouter.get('/:id/file', requireAuth, async (req, res) => {
   await audit(req, { action: 'upload.download', entity: 'upload', entityId: up.id })
   res.setHeader('Content-Type', 'application/pdf')
   res.setHeader('Content-Disposition', `attachment; filename="belge.pdf"; filename*=UTF-8''${encodeURIComponent(up.originalName)}`)
-  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private')
   res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox")
   res.send(buf)
 })

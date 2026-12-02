@@ -22,7 +22,15 @@ adminRouter.use(requireRole('ADMIN'))
 
 const mask = (enc: string | null) => {
   if (!enc) return null
-  const n = decrypt(enc)
+  let n: string
+  try {
+    n = decrypt(enc)
+  } catch {
+    // AES-GCM authentication failed: the value was altered in the database or encrypted with another
+    // key. One bad row must not take the whole user list down, but it must not go unnoticed either.
+    console.error('[güvenlik] şifreli alan doğrulanamadı (değiştirilmiş veri veya farklı anahtar)')
+    return '⚠ doğrulanamadı'
+  }
   return `${n.slice(0, 2)}${'•'.repeat(Math.max(0, n.length - 4))}${n.slice(-2)}`
 }
 

@@ -42,12 +42,14 @@ Sonuç raporunu ders teslimine ekleyebilirsiniz.
 
 ## 5. Bulguları yorumlama
 
+Projenin kendi tarama sonuçları ve yapılan düzeltmeler: [`ZAP-SONUCLARI.md`](ZAP-SONUCLARI.md).
+
+
 Her bulgu için raporda şunları yazın: *ne bulundu → gerçek bir risk mi → ne yaptınız / neden kabul ettiniz*.
 Bazı bulgular bilinçli tercihtir ve gerekçesiyle **riskin kabul edilmesi** olarak raporlanabilir. Örnekler:
 
 | Olası bulgu | Açıklama |
 |---|---|
-| *CSP: style-src unsafe-inline* | Animasyon kütüphanesi (motion) satır içi stil kullanır. Betikler (`script-src 'self'`) satır içi çalıştırılamadığı için XSS riski düşüktür → kabul edilen risk. |
 | *Cross-Domain JavaScript Source / harici görseller* | Bazı arka plan fotoğrafları Unsplash/Pexels'ten gelir; `npm run media:download` ile yerel kopyalara geçilebilir. |
 | Geliştirme sunucusuna (Vite) ait bulgular | Vite yalnızca geliştirme içindir; yayında `npm run build` çıktısı Express tarafından sunulur ve güvenlik başlıklarını Helmet ekler. |
 

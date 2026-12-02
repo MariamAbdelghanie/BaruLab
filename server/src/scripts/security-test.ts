@@ -56,9 +56,10 @@ class Client {
 
 const pw = 'Mavi.Gokyuzu-2026!'
 const futureWeekday = () => {
-  const d = new Date()
-  d.setDate(d.getDate() + 3)
-  while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() + 1)
+  // Work in UTC so the date string and the weekday check agree in every time zone
+  // (with local time, runs between 00:00 and 03:00 in Türkiye picked a Sunday)
+  const d = new Date(Date.now() + 3 * 864e5)
+  while ([0, 6].includes(d.getUTCDay())) d.setTime(d.getTime() + 864e5)
   return d.toISOString().slice(0, 10)
 }
 const reqBody = (labId: string, extra: Record<string, string> = {}) => {
