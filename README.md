@@ -228,6 +228,7 @@ Yedekler `DATA_KEY`'den türetilen anahtarla şifrelenir. `VERITABANI-SIFIRLA.ba
 | Komut | İşlev |
 |---|---|
 | `npm run test:security` | Saldırı senaryolarını çalıştırır (sunucu çalışırken; test kullanıcıları ekler) |
+| `npm run test:perf` | Güvenlik katmanlarının yanıt süresine etkisini ölçer (giriş, listeleme, onay, PDF yükleme) |
 | `npm run backup` | Şifreli yedek alır (`storage/backups`) |
 | `npm run restore -- <dosya>` | Yedeği boş veritabanına yükler (`YEDEKTEN-GERI-YUKLE.bat` kullanın) |
 | `npm run audit:verify` | Denetim kaydı zincirinin bozulup bozulmadığını kontrol eder |

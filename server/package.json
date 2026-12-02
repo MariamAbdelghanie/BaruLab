@@ -17,7 +17,8 @@
     "backup": "tsx src/scripts/backup.ts",
     "restore": "tsx src/scripts/restore.ts",
     "keys:rotate": "tsx src/scripts/rotate-keys.ts",
-    "start:prod": "tsx src/scripts/migrate.ts && tsx src/scripts/seed.ts && tsx src/scripts/bootstrap-admin.ts && tsx src/index.ts"
+    "start:prod": "tsx src/scripts/migrate.ts && tsx src/scripts/seed.ts && tsx src/scripts/bootstrap-admin.ts && tsx src/index.ts",
+    "test:perf": "tsx src/scripts/perf-test.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
