@@ -128,6 +128,16 @@ OWASP ZAP taraması adımları: **`docs/ZAP-TESTI.md`**
 | Rol tabanlı erişim | 10 | Tespit ve tepki (uyarı, IP engeli) | 6 |
 | Hesap güvenliği (yeni cihaz, tüm oturumlar) | 4 | Kalıcılık (yeniden başlatma) | 1 |
 
+**Örnek saldırı simülasyonları** (yukarıdaki testlerin bir kısmı):
+
+| Saldırı | Ne denendi? | Sonuç |
+|---|---|---|
+| IDOR | A öğrencisinin oturumuyla B öğrencisinin talebi görüntülendi, ek dosyası indirildi ve iptal edilmeye çalışıldı | Üçü de **404** (kaydın varlığı sızdırılmaz); her deneme `authz.idor_attempt` olarak **kritik** kaydedildi |
+| Zararlı dosya | `.pdf` uzantılı `.exe`, `/JavaScript` gömülü PDF, `rapor.exe.pdf`, 5 MB üstü dosya, HTML | Hepsi reddedildi; dosyalar bellekte doğrulandığı için **diske hiç yazılmadı** |
+| Denetim kaydını silme/değiştirme | `audit_logs` tablosuna doğrudan `UPDATE` ve `DELETE` | Uygulama kullanıcısı: `permission denied` (yetki yok). Yetkili kullanıcı: tetikleyici `append-only` hatasıyla engelledi (**iki katman**) |
+| CSRF | Başka siteden (yanlış Origin) ve CSRF belirteci olmadan istek | İkisi de **403** ile reddedildi |
+| Kaba kuvvet | Aynı hesaba art arda yanlış şifre | 5 yanlış denemeden sonra **doğru şifre dahil** tüm denemeler **429** ile engellendi (15 dk kilit); kilit denetim kaydına yazıldı, sayaçlar veritabanında tutulduğu için yeniden başlatmada sıfırlanmaz |
+
 **2) OWASP ZAP 2.16.1 aktif taraması:** anonim ziyaretçi, oturum açmış öğrenci ve 2FA'lı yönetici olarak üç tarama yapıldı.
 İlk turda çıkan 3 bulgu (gizli dosya yanlış pozitifi, şifre çözme hatasında 500, CSP `unsafe-inline`) kodda düzeltildi.
 Son turda **Yüksek, Orta ve Düşük seviyede bulgu yok**; yalnızca bilgilendirme notları kaldı. Tarama sırasında sistem
